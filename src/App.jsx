@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import "./App.css";
 
+
 function App() {
   const [length, setLength] = useState(8);
   const [number, setNumber] = useState(false);
@@ -11,7 +12,7 @@ function App() {
   let writePassword = function () {
     let str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     if (number) {
-      str += "1234567890";
+      str += "12345678901234567890";
     }
     if (char) {
       str += "@#&*()+-*/:=@!#$%";
@@ -40,6 +41,7 @@ function App() {
         <div className="flex  bg-white rounded-xl shadow-lg overflow-hidden">
           <input
             type="text"
+            id="andt"
             value={password}
             readOnly
             ref={passRef}
@@ -50,6 +52,8 @@ function App() {
             onClick={() => {
               window.navigator.clipboard.writeText(password);
               passRef.current?.select();
+              
+              
             }}
           >
             Copy
